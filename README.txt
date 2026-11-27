@@ -1,32 +1,29 @@
-LIVRE D’OR AUDIO — MAMOUR & LAURINE
-Projet neuf — version de départ
+NOUVEAU DESIGN — LIVRE D’OR AUDIO MAMOUR & LAURINE
 
-CONTENU
-- index.html : page publique des invités
-- styles.css : identité visuelle romantique et italique
-- app.js : enregistrement, écoute, dépôt Storage, insertion en base
+Fichiers du site :
+- index.html : page publique
+- styles.css : design et mise en page responsive
+- app.js : enregistrement, écoute, recommencement et envoi
+- config.js : URL et clé publique Supabase
 - admin.html / admin.js : espace privé des mariés
-- config.js : paramètres publics Supabase à renseigner
-- supabase-setup.sql : table et politiques RLS de départ
 
-IDENTITÉ VISUELLE
-Calligraphie romantique (Great Vibes et Parisienne), textes en Cormorant Garamond italique.
-Monogramme M | L, prénoms Mamour & Laurine, date 18 décembre 2027.
-Les trois promesses 01/02/03 sont alignées horizontalement et passent en pile sur petit écran uniquement si nécessaire.
+IMPORTANT AVANT PUBLICATION
+1. Ce dossier remplace les fichiers du site, pas le projet Supabase.
+2. Conservez les paramètres Supabase existants. Ne relancez pas supabase-setup.sql si les tables et politiques sont déjà créées.
+3. Dans config.js, remplacez uniquement les deux valeurs :
+   SUPABASE_URL = URL du projet
+   SUPABASE_ANON_KEY = clé anon public ou publishable
+4. N’utilisez jamais une clé service_role ou secret dans le site.
+5. Créez l’utilisateur administrateur dans Supabase > Authentication > Users.
+6. Publiez avec GitHub Pages. Le microphone nécessite une page HTTPS et l’autorisation du navigateur.
+7. Testez un message depuis la page publique, puis connectez-vous à admin.html pour vérifier l’écoute.
 
-MISE EN PLACE
-1. Créer un nouveau projet Supabase (ou réutiliser le projet existant si vous le souhaitez).
-2. Dans Storage, créer un bucket nommé voice-messages et le laisser PRIVATE.
-3. Exécuter supabase-setup.sql dans le SQL Editor.
-4. Créer le compte administrateur dans Supabase Authentication > Users.
-5. Copier l'URL du projet et la clé anon/publishable dans config.js.
-6. Publier les fichiers sur un nouvel espace GitHub Pages.
-7. Tester un message court depuis le site public, puis vérifier la ligne dans public.voice_messages et le fichier dans Storage.
-8. Se connecter à admin.html avec le compte administrateur pour écouter le message.
+Le bucket Storage doit s’appeler exactement voice-messages et rester privé.
+La table doit être public.voice_messages avec les colonnes guest_name, audio_path,
+duration_seconds et created_at.
 
-IMPORTANT
-- Ne jamais mettre la clé service_role dans config.js ou dans un fichier publié.
-- Le message d'erreur de l'envoi distingue maintenant le dépôt du fichier audio et l'insertion de ses métadonnées en base.
-- Les fichiers audio déposés restent privés. Les liens d'écoute de l'administration expirent après 24 heures.
-- Les URL/clé Supabase ne sont pas incluses dans cette archive : elles doivent être ajoutées par vous dans config.js.
-- Ce projet est un nouveau socle. Il n'est pas encore connecté ni publié sur votre compte.
+NOTE TYPOGRAPHIQUE
+Le projet charge Great Vibes et Cormorant Garamond depuis Google Fonts comme approximation romantique.
+Pour utiliser exactement Hello Paris, il faudra intégrer le fichier de police sous licence (TTF/OTF) et déclarer @font-face dans styles.css.
+
+La photo d’en-tête actuelle est une image distante de démonstration. Pour un rendu stable et parfaitement adapté, remplacez-la par votre propre photo de décoration de mariage, si vous en avez une.

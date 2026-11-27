@@ -3,78 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5eee8">
-  <title>Un souvenir à garder — Mamour & Laurine</title>
+  <meta name="theme-color" content="#f7f1e5">
+  <title>Notre livre d’or audio — Mamour & Laurine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <main>
-    <section class="cover">
-      <p class="eyebrow script-small">Un souvenir à garder</p>
-      <div class="monogram" aria-label="M trait L">
-        <span>M</span><i aria-hidden="true"></i><span>L</span>
+    <header class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="couple">MAMOUR <span>&amp;</span> LAURINE</p>
+        <p class="date">18 DÉCEMBRE 2027</p>
+        <div class="monogram" aria-label="M et L">M<span>|</span>L</div>
       </div>
-      <h1 class="couple">Mamour <span>&amp;</span> Laurine</h1>
-      <p class="date">18 décembre 2027</p>
-      <div class="fine-rule"></div>
-      <p class="cover-note">Notre livre d’or audio</p>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">UN SOUVENIR À GARDER</p>
+      <h1>Notre livre d’or audio</h1>
+      <h2>Laissez-nous un souvenir vocal…</h2>
+      <p class="intro-copy">Un mot, un souvenir, un conseil ou simplement quelques prières. Nous serons heureux de retrouver votre voix après cette journée.</p>
     </section>
 
-    <section class="intro section-card">
-      <p class="eyebrow">Un souvenir à garder</p>
-      <h2>Notre livre d’or audio</h2>
-      <h3>Laissez-nous un souvenir vocal...</h3>
-      <p>Un mot, un souvenir, un conseil ou simplement quelques prières.</p>
-      <p>Nous serons heureux de retrouver votre voix après cette journée.</p>
-    </section>
+    <section class="record-card" aria-labelledby="message-title">
+      <h2 id="message-title">Votre message</h2>
+      <label class="name-label" for="guestName">Votre prénom <span>(facultatif)</span></label>
+      <input id="guestName" type="text" maxlength="80" placeholder="Votre prénom" autocomplete="given-name">
 
-    <section class="record section-card" id="record-section">
-      <p class="eyebrow">À vous la parole</p>
-      <h2>Votre message</h2>
-      <p class="section-lead">Prenez quelques instants pour nous laisser un message.</p>
+      <p class="timer" id="timer">00:00 / 03:00</p>
+      <button class="record-button" id="recordButton" type="button" aria-label="Commencer l’enregistrement">
+        <span class="mic" aria-hidden="true">●</span>
+      </button>
+      <p class="record-status" id="recordStatus" aria-live="polite">Appuyez sur le bouton pour enregistrer votre message.</p>
 
-      <label class="field-label" for="guest-name">Votre prénom <span>(facultatif)</span></label>
-      <input id="guest-name" class="name-input" type="text" maxlength="80" placeholder="Votre prénom" autocomplete="given-name">
+      <audio id="audioPreview" controls hidden></audio>
 
-      <div class="recorder">
-        <div class="mic-mark" aria-hidden="true">♪</div>
-        <p id="record-status" class="record-status">Quand vous êtes prêt(e), appuyez sur le bouton pour commencer.</p>
-        <p id="timer" class="timer" aria-live="off">00:00</p>
-        <div class="record-actions">
-          <button id="record-button" class="button button-primary" type="button">Commencer l’enregistrement</button>
-          <button id="stop-button" class="button button-secondary" type="button" disabled>Terminer</button>
-        </div>
+      <div class="actions">
+        <button class="button button-light" id="retryButton" type="button" disabled>Recommencer</button>
+        <button class="button button-dark" id="sendButton" type="button" disabled>Envoyer mon message</button>
       </div>
-
-      <div id="preview-panel" class="preview-panel" hidden>
-        <p class="preview-title">Écoutez votre message. Vous pouvez le recommencer ou l’envoyer.</p>
-        <audio id="audio-preview" controls></audio>
-        <div class="preview-actions">
-          <button id="retry-button" class="button button-secondary" type="button">Recommencer</button>
-          <button id="send-button" class="button button-primary" type="button">Envoyer mon message</button>
-        </div>
-      </div>
-      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
-      <p class="privacy-note">Votre message sera conservé dans l’espace privé des mariés. Il ne sera pas visible par les autres invités.</p>
+      <p class="privacy">Votre message sera conservé dans l’espace privé des mariés. Il ne sera pas visible par les autres invités.</p>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="reasons" aria-label="Pourquoi laisser un message">
-      <div class="reason"><span>01</span><p>Un souvenir personnel</p></div>
-      <div class="reason"><span>02</span><p>Quelques minutes pour vous exprimer</p></div>
-      <div class="reason"><span>03</span><p>À réécouter après le mariage</p></div>
+    <section class="steps" aria-label="À propos du livre d’or audio">
+      <div class="step"><span>01</span><p>Un souvenir<br>personnel</p></div>
+      <div class="step"><span>02</span><p>Quelques minutes<br>pour vous exprimer</p></div>
+      <div class="step"><span>03</span><p>À réécouter<br>après le mariage</p></div>
     </section>
 
-    <footer>
+    <footer class="footer">
       <p class="thanks">Merci de faire partie de notre histoire.</p>
-      <p class="footer-date">MAMOUR &amp; LAURINE <span>•</span> 18.12.2027</p>
+      <p class="footer-names">MAMOUR &amp; LAURINE · 18.12.2027</p>
     </footer>
   </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>

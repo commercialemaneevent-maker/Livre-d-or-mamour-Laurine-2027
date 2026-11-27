@@ -1,51 +1,110 @@
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
-:root{--paper:#f5eee8;--paper2:#fbf8f5;--ink:#59443e;--muted:#8a7168;--line:#cdb9ac;--accent:#806258;--white:#fffdfb}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.45}
-main{width:min(100%,760px);margin:0 auto;padding:24px 18px 44px}
-.cover{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 14px 42px}
-.eyebrow,.date,.footer-date{font-family:'Cormorant Garamond',serif;text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-style:italic}
-.eyebrow{color:var(--muted);margin:0 0 14px}
-.monogram{display:flex;align-items:center;justify-content:center;gap:18px;font-family:'Great Vibes',cursive;font-size:clamp(76px,18vw,118px);line-height:1.1;color:var(--ink);margin:6px 0}
-.monogram i{height:88px;width:1px;background:var(--line);display:block;transform:rotate(8deg)}
-.couple{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(48px,11vw,76px);line-height:1.1;margin:0;color:var(--ink)}
-.couple span{font-family:'Parisienne',cursive;font-size:.7em}
-.date{margin:18px 0 0;color:var(--muted)}
-.fine-rule{height:1px;width:74px;background:var(--line);margin:30px auto 20px}
-.cover-note{font-family:'Parisienne',cursive;font-size:30px;margin:0}
-.section-card{background:rgba(255,253,251,.72);border:1px solid rgba(205,185,172,.6);border-radius:22px;padding:34px clamp(20px,5vw,42px);text-align:center;margin:0 0 22px;box-shadow:0 12px 35px rgba(83,58,47,.045)}
-h2{font-family:'Great Vibes',cursive;font-size:clamp(43px,9vw,60px);font-weight:400;line-height:1.15;margin:0 0 8px}
-h3{font-family:'Parisienne',cursive;font-weight:400;font-size:30px;margin:0 0 18px}
-.intro p:not(.eyebrow){max-width:520px;margin:9px auto}
-.section-lead{margin:0 auto 26px}
-.field-label{display:block;text-align:left;max-width:520px;margin:0 auto 8px;color:var(--ink)}
-.field-label span{color:var(--muted);font-size:.9em}
-.name-input{display:block;width:100%;max-width:520px;margin:0 auto 24px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--white);font:italic 18px 'Cormorant Garamond',serif;color:var(--ink);outline:none}
-.name-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(128,98,88,.12)}
-.recorder{max-width:520px;margin:0 auto;padding:24px 18px;border:1px solid var(--line);border-radius:18px;background:#f9f4ef}
-.mic-mark{font-size:34px;color:var(--accent);margin-bottom:6px}
-.record-status{margin:0 auto 10px;color:var(--muted);font-size:17px}
-.timer{font-family:'Cormorant Garamond',serif;font-style:normal;font-size:30px;letter-spacing:.08em;margin:8px 0 18px}
-.record-actions,.preview-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.button{border:1px solid var(--accent);border-radius:999px;padding:12px 20px;min-height:46px;font:italic 17px 'Cormorant Garamond',serif;cursor:pointer;transition:transform .15s,opacity .15s}
-.button:active{transform:scale(.98)}
-.button:disabled{opacity:.45;cursor:not-allowed}
-.button-primary{background:var(--accent);color:white}
-.button-secondary{background:transparent;color:var(--accent)}
-.preview-panel{max-width:520px;margin:18px auto 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--paper2)}
-.preview-title{margin:0 0 12px}
-audio{width:100%;margin:4px 0 16px}
-.feedback{min-height:26px;margin:12px auto 0;color:var(--accent);font-size:16px}
-.feedback.error{color:#9b3f36}
-.privacy-note{max-width:520px;margin:8px auto 0;color:var(--muted);font-size:15px}
-.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 38px;text-align:center}
-.reason{padding:18px 10px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.reason span{font-family:'Great Vibes',cursive;font-size:34px;color:#a48778}
-.reason p{font-size:16px;margin:4px 0 0}
-footer{text-align:center;padding:10px 0 18px}
-.thanks{font-family:'Great Vibes',cursive;font-size:clamp(34px,8vw,48px);margin:0 0 10px}
-.footer-date{font-size:12px;color:var(--muted);margin:0}
-.footer-date span{padding:0 6px}
-[hidden]{display:none!important}
-@media(max-width:520px){main{padding:12px 12px 32px}.cover{min-height:72vh}.section-card{padding:28px 18px}.reasons{gap:6px}.reason{padding:14px 5px}.reason p{font-size:14px}.button{width:100%}.record-actions,.preview-actions{flex-direction:column}}
+* { box-sizing: border-box; }
+:root {
+  --ivory: #f7f1e5;
+  --ivory-deep: #eee6d5;
+  --olive: #303d25;
+  --olive-soft: #586044;
+  --gold: #c49a4b;
+  --gold-pale: #dfc58d;
+  --ink: #343b2b;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--ivory);
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+main { width: 100%; overflow: hidden; }
+.hero {
+  min-height: 410px;
+  position: relative;
+  display: grid;
+  place-items: start center;
+  color: #fff8e9;
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(15,24,10,.32), rgba(15,24,10,.12) 55%, rgba(247,241,229,.08)),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85") center 48%/cover no-repeat;
+}
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,29,12,.22), transparent 35%, transparent 65%, rgba(17,29,12,.22)); }
+.hero-content { position: relative; z-index: 1; padding: 55px 18px 30px; width: 100%; text-shadow: 0 2px 15px rgba(0,0,0,.35); }
+.couple { margin: 0; font-size: clamp(1rem, 3.2vw, 1.55rem); letter-spacing: .23em; font-weight: 500; }
+.couple span { padding: 0 .2em; }
+.date { margin: 18px 0 12px; font-size: .9rem; letter-spacing: .25em; }
+.monogram { color: #e9cc83; font: 500 clamp(4.4rem, 16vw, 7.5rem)/1 "Cormorant Garamond", serif; letter-spacing: .12em; }
+.monogram span { display: inline-block; padding: 0 .08em; font-weight: 300; transform: translateY(-.05em); }
+.intro { max-width: 900px; margin: 0 auto; padding: 48px 25px 36px; text-align: center; }
+.eyebrow { margin: 0 0 22px; color: #ae8c4b; font: 600 .82rem/1.4 Arial, sans-serif; letter-spacing: .32em; }
+h1, h2, p { overflow-wrap: break-word; }
+.intro h1, .record-card h2, .thanks {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+  font-weight: 400;
+}
+.intro h1 { color: var(--olive); font-size: clamp(3.1rem, 8vw, 5.4rem); line-height: 1.05; margin: 0 0 10px; }
+.intro h2 { color: var(--olive); font-size: clamp(1.6rem, 4.5vw, 2.45rem); font-style: italic; font-weight: 500; margin: 0 0 23px; }
+.intro-copy { max-width: 760px; margin: 0 auto; color: #525642; font-size: clamp(1.22rem, 3vw, 1.65rem); line-height: 1.42; font-style: italic; }
+.record-card {
+  width: min(92%, 900px);
+  margin: 0 auto;
+  padding: clamp(25px, 5vw, 54px);
+  border: 1.5px solid var(--gold);
+  border-radius: 42px;
+  background: rgba(255,253,247,.66);
+  box-shadow: 0 18px 45px rgba(72,61,35,.07);
+  text-align: center;
+}
+.record-card h2 { color: var(--olive); font-size: clamp(3rem, 7vw, 4.6rem); line-height: 1; margin: 0 0 26px; }
+.name-label { display: block; text-align: left; font-size: 1.35rem; font-weight: 600; margin-bottom: 8px; }
+.name-label span { font-weight: 400; color: #77745f; }
+#guestName {
+  display: block; width: 100%; min-height: 64px; padding: 14px 20px;
+  border: 1.5px solid #d9cfb8; border-radius: 22px; background: #fffdf8;
+  color: #343b2b; font: 1.15rem "Cormorant Garamond", Georgia, serif;
+}
+#guestName:focus { outline: 2px solid var(--gold-pale); outline-offset: 2px; }
+.timer { margin: 24px 0 10px; font: 600 1.45rem "Cormorant Garamond", Georgia, serif; color: var(--olive); }
+.record-button {
+  width: 124px; height: 124px; border-radius: 50%; border: 2px solid var(--gold-pale);
+  background: var(--olive); color: white; display: grid; place-items: center; margin: 0 auto 12px;
+  box-shadow: inset 0 0 0 8px rgba(255,255,255,.08), 0 0 0 7px rgba(196,154,75,.10);
+  cursor: pointer; transition: transform .2s, background .2s;
+}
+.record-button:active { transform: scale(.96); }
+.record-button.recording { background: #8a392e; animation: pulse 1.3s infinite; }
+.mic { font: 0/1 Arial; width: 20px; height: 42px; border-radius: 14px; background: #fff; position: relative; }
+.mic:after { content: ""; position: absolute; width: 34px; height: 24px; border: 3px solid white; border-top: 0; border-radius: 0 0 22px 22px; left: -10px; bottom: -9px; }
+.mic:before { content: ""; position: absolute; height: 9px; width: 3px; background: white; left: 8px; bottom: -17px; }
+.record-status { margin: 15px auto 20px; max-width: 650px; font-size: 1.35rem; line-height: 1.3; font-style: italic; }
+#audioPreview { width: 100%; margin: 12px 0 8px; }
+.actions { display: flex; justify-content: center; gap: 14px; margin: 24px 0 18px; }
+.button { border-radius: 999px; padding: 17px 28px; min-height: 62px; font: 600 1.2rem "Cormorant Garamond", Georgia, serif; cursor: pointer; border: 1.5px solid var(--gold); }
+.button:disabled { opacity: .45; cursor: not-allowed; }
+.button-light { background: transparent; color: var(--olive); }
+.button-dark { background: var(--olive); color: #fffdf5; border-color: var(--olive); }
+.privacy { max-width: 680px; margin: 12px auto 0; color: #77745f; font-size: 1.15rem; line-height: 1.35; font-style: italic; }
+.feedback { min-height: 1.4em; margin: 10px 0 0; color: var(--olive); font: 1rem Arial, sans-serif; }
+.steps { width: min(92%, 900px); margin: 38px auto 0; display: grid; grid-template-columns: repeat(3,1fr); text-align: center; }
+.step { padding: 8px 12px 10px; }
+.step + .step { border-left: 1px solid #d7c69d; }
+.step span { color: #b18b48; font-size: 1.8rem; }
+.step p { margin: 5px 0 0; font-size: 1.25rem; line-height: 1.18; }
+.footer { text-align: center; padding: 55px 18px 45px; }
+.thanks { margin: 0 0 18px; color: var(--olive); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; }
+.footer-names { margin: 0; color: #85816f; font: .78rem Arial, sans-serif; letter-spacing: .2em; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 14px rgba(138,57,46,.12); } }
+@media (max-width: 560px) {
+  .hero { min-height: 310px; }
+  .hero-content { padding-top: 43px; }
+  .intro { padding: 38px 22px 28px; }
+  .record-card { width: calc(100% - 28px); border-radius: 30px; padding: 27px 20px; }
+  .record-card h2 { margin-bottom: 22px; }
+  .record-button { width: 108px; height: 108px; }
+  .actions { flex-direction: column; gap: 10px; }
+  .button { width: 100%; }
+  .steps { width: calc(100% - 22px); margin-top: 28px; }
+  .step { padding: 6px 5px; }
+  .step span { font-size: 1.45rem; }
+  .step p { font-size: 1rem; }
+  .footer { padding-top: 42px; }
+}

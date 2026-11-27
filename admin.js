@@ -1,34 +1,35 @@
 (() => {
- const $=id=>document.getElementById(id); let db;
- function init(){
-   if(!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY ||
-      window.SUPABASE_URL.startsWith("COLLER_") || window.SUPABASE_ANON_KEY.startsWith("COLLER_"))
-     throw new Error("Configurez d’abord config.js.");
-   db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
- }
- function status(t){$("admin-status").textContent=t;}
- async function load(){
-   status("Chargement des messages…"); $("messages").replaceChildren();
-   const {data,error}=await db.from("voice_messages").select("id,guest_name,audio_path,duration_seconds,created_at").order("created_at",{ascending:false});
-   if(error){status(`Impossible de lire les messages : ${error.message}`);return;}
-   if(!data.length){status("Aucun message pour le moment.");return;}
-   status(`${data.length} message(s)`);
-   for(const item of data){
-     const row=document.createElement("section"); row.className="message-item";
-     const title=document.createElement("strong"); title.textContent=item.guest_name || "Invité sans prénom";
-     const detail=document.createElement("p"); detail.textContent=`${item.duration_seconds || 0} seconde(s) · ${new Date(item.created_at).toLocaleString("fr-FR")}`;
-     const audio=document.createElement("audio"); audio.controls=true; audio.preload="none";
-     const {data:link,error:linkError}=await db.storage.from(window.AUDIO_BUCKET||"voice-messages").createSignedUrl(item.audio_path,86400);
-     if(linkError){detail.textContent += ` · Audio indisponible : ${linkError.message}`;}
-     else audio.src=link.signedUrl;
-     row.append(title,detail); if(audio.src) row.append(audio); $("messages").append(row);
+ const $ = id => document.getElementById(id);
+ const configured = window.SUPABASE_URL && window.SUPABASE_ANON_KEY &&
+   !window.SUPABASE_URL.includes("COLLER_ICI") && !window.SUPABASE_ANON_KEY.includes("COLLER_ICI");
+ const client = configured && window.supabase?.createClient
+   ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : null;
+ const loginPanel = $("loginPanel"), messagesPanel = $("messagesPanel");
+ if (!client) $("loginFeedback").textContent = "Configurez d’abord config.js avec l’URL et la clé publique Supabase.";
+ async function loadMessages() {
+   $("messages").textContent = "Chargement…";
+   const { data, error } = await client.from("voice_messages").select("id,guest_name,audio_path,duration_seconds,created_at").order("created_at",{ascending:false});
+   if (error) { $("messages").textContent = `Erreur de lecture : ${error.message}`; return; }
+   $("messages").innerHTML = "";
+   if (!data.length) { $("messages").textContent = "Aucun message pour le moment."; return; }
+   for (const item of data) {
+     const { data: signed, error: signError } = await client.storage.from("voice-messages").createSignedUrl(item.audio_path, 86400);
+     const article = document.createElement("article"); article.className = "message-item";
+     const title = document.createElement("p");
+     title.textContent = `${item.guest_name || "Invité"} · ${item.duration_seconds || 0} s · ${new Date(item.created_at).toLocaleString("fr-FR")}`;
+     article.appendChild(title);
+     if (signError) { const p=document.createElement("p"); p.textContent=`Audio indisponible : ${signError.message}`; article.appendChild(p); }
+     else { const audio=document.createElement("audio"); audio.controls=true; audio.src=signed.signedUrl; article.appendChild(audio); }
+     $("messages").appendChild(article);
    }
  }
- $("login").addEventListener("click",async()=>{
-   try{init(); const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});
-     if(error) throw error; $("login-panel").hidden=true; $("messages-panel").hidden=false; await load();
-   }catch(e){alert(`Connexion impossible : ${e.message}`);}
+ $("loginButton").addEventListener("click", async () => {
+   if (!client) return;
+   $("loginFeedback").textContent = "Connexion…";
+   const { error } = await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+   if (error) { $("loginFeedback").textContent = error.message; return; }
+   loginPanel.hidden=true; messagesPanel.hidden=false; await loadMessages();
  });
- $("refresh").addEventListener("click",load);
- $("logout").addEventListener("click",async()=>{await db.auth.signOut();$("messages-panel").hidden=true;$("login-panel").hidden=false;});
+ $("refreshButton").addEventListener("click", loadMessages);
+ $("logoutButton").addEventListener("click", async () => { await client.auth.signOut(); messagesPanel.hidden=true; loginPanel.hidden=false; });
 })();
