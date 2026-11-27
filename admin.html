@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace privé — Mamour & Laurine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-wrap{max-width:680px;margin:7vh auto;padding:24px}.admin-panel{background:#fffdfb;border:1px solid #cdb9ac;border-radius:20px;padding:28px}.admin-panel input{display:block;width:100%;padding:13px;margin:8px 0 14px;border:1px solid #cdb9ac;border-radius:10px;font:italic 18px 'Cormorant Garamond',serif}.message-item{padding:16px 0;border-bottom:1px solid #e3d7ce}.message-item audio{margin-top:10px}.admin-title{text-align:center;font:italic 48px 'Great Vibes',cursive}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <h1 class="admin-title">Notre espace privé</h1>
+  <div class="admin-panel">
+    <div id="login-panel">
+      <p>Connectez-vous pour retrouver vos messages audio.</p>
+      <label>Adresse e-mail<input id="email" type="email" autocomplete="username"></label>
+      <label>Mot de passe<input id="password" type="password" autocomplete="current-password"></label>
+      <button id="login" class="button button-primary">Se connecter</button>
+    </div>
+    <div id="messages-panel" hidden>
+      <p id="admin-status"></p>
+      <button id="refresh" class="button button-secondary">Actualiser</button>
+      <button id="logout" class="button button-secondary">Se déconnecter</button>
+      <div id="messages"></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="admin.js"></script>
+</body></html>

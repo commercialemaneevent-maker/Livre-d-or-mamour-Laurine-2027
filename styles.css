@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+:root{--paper:#f5eee8;--paper2:#fbf8f5;--ink:#59443e;--muted:#8a7168;--line:#cdb9ac;--accent:#806258;--white:#fffdfb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.45}
+main{width:min(100%,760px);margin:0 auto;padding:24px 18px 44px}
+.cover{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 14px 42px}
+.eyebrow,.date,.footer-date{font-family:'Cormorant Garamond',serif;text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-style:italic}
+.eyebrow{color:var(--muted);margin:0 0 14px}
+.monogram{display:flex;align-items:center;justify-content:center;gap:18px;font-family:'Great Vibes',cursive;font-size:clamp(76px,18vw,118px);line-height:1.1;color:var(--ink);margin:6px 0}
+.monogram i{height:88px;width:1px;background:var(--line);display:block;transform:rotate(8deg)}
+.couple{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(48px,11vw,76px);line-height:1.1;margin:0;color:var(--ink)}
+.couple span{font-family:'Parisienne',cursive;font-size:.7em}
+.date{margin:18px 0 0;color:var(--muted)}
+.fine-rule{height:1px;width:74px;background:var(--line);margin:30px auto 20px}
+.cover-note{font-family:'Parisienne',cursive;font-size:30px;margin:0}
+.section-card{background:rgba(255,253,251,.72);border:1px solid rgba(205,185,172,.6);border-radius:22px;padding:34px clamp(20px,5vw,42px);text-align:center;margin:0 0 22px;box-shadow:0 12px 35px rgba(83,58,47,.045)}
+h2{font-family:'Great Vibes',cursive;font-size:clamp(43px,9vw,60px);font-weight:400;line-height:1.15;margin:0 0 8px}
+h3{font-family:'Parisienne',cursive;font-weight:400;font-size:30px;margin:0 0 18px}
+.intro p:not(.eyebrow){max-width:520px;margin:9px auto}
+.section-lead{margin:0 auto 26px}
+.field-label{display:block;text-align:left;max-width:520px;margin:0 auto 8px;color:var(--ink)}
+.field-label span{color:var(--muted);font-size:.9em}
+.name-input{display:block;width:100%;max-width:520px;margin:0 auto 24px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--white);font:italic 18px 'Cormorant Garamond',serif;color:var(--ink);outline:none}
+.name-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(128,98,88,.12)}
+.recorder{max-width:520px;margin:0 auto;padding:24px 18px;border:1px solid var(--line);border-radius:18px;background:#f9f4ef}
+.mic-mark{font-size:34px;color:var(--accent);margin-bottom:6px}
+.record-status{margin:0 auto 10px;color:var(--muted);font-size:17px}
+.timer{font-family:'Cormorant Garamond',serif;font-style:normal;font-size:30px;letter-spacing:.08em;margin:8px 0 18px}
+.record-actions,.preview-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.button{border:1px solid var(--accent);border-radius:999px;padding:12px 20px;min-height:46px;font:italic 17px 'Cormorant Garamond',serif;cursor:pointer;transition:transform .15s,opacity .15s}
+.button:active{transform:scale(.98)}
+.button:disabled{opacity:.45;cursor:not-allowed}
+.button-primary{background:var(--accent);color:white}
+.button-secondary{background:transparent;color:var(--accent)}
+.preview-panel{max-width:520px;margin:18px auto 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--paper2)}
+.preview-title{margin:0 0 12px}
+audio{width:100%;margin:4px 0 16px}
+.feedback{min-height:26px;margin:12px auto 0;color:var(--accent);font-size:16px}
+.feedback.error{color:#9b3f36}
+.privacy-note{max-width:520px;margin:8px auto 0;color:var(--muted);font-size:15px}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 38px;text-align:center}
+.reason{padding:18px 10px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reason span{font-family:'Great Vibes',cursive;font-size:34px;color:#a48778}
+.reason p{font-size:16px;margin:4px 0 0}
+footer{text-align:center;padding:10px 0 18px}
+.thanks{font-family:'Great Vibes',cursive;font-size:clamp(34px,8vw,48px);margin:0 0 10px}
+.footer-date{font-size:12px;color:var(--muted);margin:0}
+.footer-date span{padding:0 6px}
+[hidden]{display:none!important}
+@media(max-width:520px){main{padding:12px 12px 32px}.cover{min-height:72vh}.section-card{padding:28px 18px}.reasons{gap:6px}.reason{padding:14px 5px}.reason p{font-size:14px}.button{width:100%}.record-actions,.preview-actions{flex-direction:column}}
